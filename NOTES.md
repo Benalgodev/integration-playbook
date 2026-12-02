@@ -7,7 +7,6 @@
 - 23 000 factures aux 6 enseignes (EDIFACT INVOIC D96A aujourd'hui), 12 500 aux grossistes.
 - 4 500 opérations en e-reporting : 3 000 export, 1 500 B2C.
 - 28 000 factures fournisseurs reçues par an, 450 fournisseurs actifs.
-- Environ 68 000 documents par an facturés par PA Horizon.
 - Budget build 425 k€ ; run 72 k€ par an ; gain net 118 k€ par an ; ROI en 3 ans et 7 mois.
 
 ## Objectifs
@@ -28,3 +27,10 @@
 - Sortie SAP par IDoc INVOIC02 enrichi (SIREN, adressage, catégories de TVA).
 - EDIFACT maintenu en copie technique transitoire, à confirmer par enseigne.
 - Gel des évolutions SAP hors projet du 01/06 au 30/09/2026.
+
+## Flux (02)
+
+- F1 émission 35 500 (UBL via middleware) ; F2 copie EDIFACT 23 000 ; F3 réception 28 000 ; F4/F5 statuts CDAR ; F6 e-reporting 4 500 ; F7 paiement ~400 ; F8 annuaire de nuit.
+- Middleware = seul point de conversion ; idempotence société+n°+exercice ; rattrapage statuts 6 h.
+- Délais : émission < 15 min, statuts < 10 min, e-reporting J+1 avant 12 h ; pointe 240/jour en décembre.
+- B2C agrégé par jour ; écart e-reporting > 0,01 € = alerte ; rapprochement fournisseur SIREN + BT-13 + montant.
