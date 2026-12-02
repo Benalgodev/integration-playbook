@@ -10,8 +10,7 @@
 ## Objectifs
 
 - 100 % B2B France via PA Horizon au 01/09/2026 ; rejets < 1,5 % à M+1, < 0,5 % à M+3.
-- ≥ 85 % des factures fournisseurs intégrées sans ressaisie à M+3.
-- DSO ≤ 52 jours ; coût par facture émise de 4,10 € à 1,60 €.
+- ≥ 85 % factures fournisseurs sans ressaisie à M+3 ; DSO ≤ 52 j ; coût/facture 4,10 € → 1,60 €.
 
 ## Jalons
 
@@ -19,8 +18,7 @@
 
 ## Décisions
 
-- Plateforme agréée unique : PA Horizon (émission, réception, e-reporting).
-- Format émis unique : UBL 2.1 conforme EN 16931, conversion dans le middleware Valmont.
+- PA Horizon unique ; format émis UBL 2.1 EN 16931, converti dans le middleware Valmont.
 - Sortie SAP par IDoc INVOIC02 enrichi (SIREN, adressage, catégories de TVA).
 - EDIFACT maintenu en copie technique transitoire, à confirmer par enseigne.
 - Gel des évolutions SAP hors projet du 01/06 au 30/09/2026.
