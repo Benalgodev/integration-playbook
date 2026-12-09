@@ -2,7 +2,7 @@
 
 - [x] 01 — Note de cadrage
 - [x] 02 — Cartographie des flux
-- [ ] 03 — Spec de mapping ERP → BT EN 16931 → XPath UBL
+- [x] 03 — Spec de mapping ERP → BT EN 16931 → XPath UBL
 - [ ] 04 — Stratégie TVA et cas particuliers
 - [ ] 05 — Plan de recette
 - [ ] 06 — Cycle de vie et statuts CDAR

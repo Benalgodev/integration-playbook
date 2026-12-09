@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 01 | [Note de cadrage](livrables/01-note-de-cadrage.md) | Périmètre, volumes, objectifs, budget, jalons, hypothèses |
 | 02 | [Cartographie des flux](livrables/02-cartographie-des-flux.md) | Flux émission, réception et e-reporting en Mermaid, du SAP à PA Horizon |
-| 03 | Spec de mapping | Correspondance champ SAP → BT EN 16931 → XPath UBL |
+| 03 | [Spec de mapping](livrables/03-spec-mapping.md) | Correspondance champ SAP → BT EN 16931 → XPath UBL |
 | 04 | Stratégie TVA et cas particuliers | Avoirs, autoliquidation, factures mixtes, acomptes, remises de fin d'année |
 | 05 | Plan de recette | Cas de test, jeux de données, critères d'acceptation, campagnes |
 | 06 | Cycle de vie et statuts CDAR | Statuts obligatoires et facultatifs, retours vers SAP, traitements associés |
