@@ -3,7 +3,7 @@
 | Élément | Valeur |
 | --- | --- |
 | Projet | Raccordement de Valmont Distribution à PA Horizon |
-| Version | 1.0 — validée en atelier de mapping du 17/03/2026 |
+| Version | 1.1 — 1.0 validée le 17/03/2026, amendée le 14/04/2026 ([livrable 04](04-strategie-tva.md)) |
 | Rédaction | Chef de projet intégration |
 | Relecture | Responsable comptabilité clients, expert SAP SD/FI, éditeur middleware |
 | Flux concernés | F1 émission (35 500 factures/an) ; F6 e-reporting en lecture seule |
@@ -52,7 +52,7 @@ Six informations absentes de l'IDoc standard sont ajoutées par une sortie utili
 | --- | --- | --- | --- | --- | --- |
 | BT-1 | Numéro de facture | Oui | E1EDK01-BELNR | `cbc:ID` | Repris tel quel, 10 caractères, unicité société + exercice (BR-02) |
 | BT-2 | Date de facture | Oui | E1EDK03 IDDAT=`012` | `cbc:IssueDate` | `AAAAMMJJ` → `AAAA-MM-JJ` |
-| BT-3 | Type de facture | Oui | E1EDK01-BSART | `cbc:InvoiceTypeCode` | `INVO` → 380, `CRME` → 381, acompte → 386 |
+| BT-3 | Type de facture | Oui | E1EDK01-BSART | `cbc:InvoiceTypeCode` | `INVO` → 380, `CRME` → 381, acompte → 386, remise de fin d'année → 262 |
 | BT-5 | Devise | Oui | E1EDK01-CURCY | `cbc:DocumentCurrencyCode` | ISO 4217 ; EUR pour 99,6 % du volume |
 | BT-9 | Date d'échéance | Non | E1EDK03 IDDAT=`028` | `cbc:DueDate` | Obligatoire en France si montant dû > 0 |
 | BT-10 | Référence acheteur | Non | `ZE1EDK_EINV-REF_ACHETEUR` | `cbc:BuyerReference` | Obligatoire pour 4 enseignes sur 6 |
@@ -62,7 +62,7 @@ Six informations absentes de l'IDoc standard sont ajoutées par une sortie utili
 | BT-22 | Note | Non | Constantes + `NATURE_OP` | `cbc:Note` | Mentions légales préfixées `#PMT#`, `#PMD#`, `#AAB#` (voir §7) |
 | BT-23 | Cadre de facturation | Non | `ZE1EDK_EINV-CADRE_FACT` | `cbc:ProfileID` | Obligatoire au titre de la réforme |
 | BT-24 | Spécification | Oui | Constante | `cbc:CustomizationID` | `urn:cen.eu:en16931:2017` |
-| BT-25 | Facture d'origine | Non | E1EDK02 QUALF=`009` (avoir) | `cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID` | Obligatoire pour 381 ; absent → rejet pré-émission |
+| BT-25 | Facture d'origine | Non | E1EDK02 QUALF=`009` (avoir) | `cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID` | Obligatoire pour 381 (pas pour 262) ; absent → rejet pré-émission |
 | BT-72 | Date de livraison | Non | E1EDK03 IDDAT=`035` | `cac:Delivery/cbc:ActualDeliveryDate` | Si absente, date de facture |
 | BT-81 | Moyen de paiement | Oui si BG-16 | Constante | `cac:PaymentMeans/cbc:PaymentMeansCode` | 30 virement ; 49 prélèvement pour 3 grossistes |
 | BT-84 | IBAN du bénéficiaire | Non | E1EDK28-ACNUM | `cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID` | IBAN fictif FR76 3000 4000 0100 0000 1234 567 |
@@ -90,7 +90,7 @@ Six informations absentes de l'IDoc standard sont ajoutées par une sortie utili
 | BT | Libellé | Obl. | Segment / champ IDoc | XPath UBL (sous `cac:InvoiceLine`) | Règle |
 | --- | --- | --- | --- | --- | --- |
 | BT-126 | N° de ligne | Oui | E1EDP01-POSEX | `cbc:ID` | Sans zéros de tête |
-| BT-129 | Quantité facturée | Oui | E1EDP01-MENGE | `cbc:InvoicedQuantity` | Négative interdite ; avoirs en 381 avec quantités positives |
+| BT-129 | Quantité facturée | Oui | E1EDP01-MENGE | `cbc:InvoicedQuantity` | Négative réservée à la reprise d'acompte ; avoirs avec quantités positives |
 | BT-130 | Unité | Oui | E1EDP01-MENEE | `cbc:InvoicedQuantity/@unitCode` | Table de conversion §6.4 |
 | BT-131 | Montant net ligne | Oui | E1EDP26 QUALF=`003` | `cbc:LineExtensionAmount` | = BT-129 × BT-146 / BT-149 − remises ligne (BR-LIN-04) |
 | BT-136 | Remise ligne | Non | E1EDP05 ALCKZ=`-` | `cac:AllowanceCharge[cbc:ChargeIndicator='false']/cbc:Amount` | Code motif BT-140 = 95 |
@@ -113,7 +113,7 @@ Six informations absentes de l'IDoc standard sont ajoutées par une sortie utili
 | BT-109 | Total HT | Oui | **Recalculé**, comparé à E1EDS01 SUMID=`010` | `cac:LegalMonetaryTotal/cbc:TaxExclusiveAmount` | BT-106 − BT-107 + BT-108 (BR-CO-13) |
 | BT-110 | Total TVA | Non | **Recalculé**, comparé à E1EDS01 SUMID=`005` | `cac:TaxTotal/cbc:TaxAmount[@currencyID]` | Σ BT-117 (BR-CO-14) |
 | BT-112 | Total TTC | Oui | **Recalculé**, comparé à E1EDS01 SUMID=`011` | `cac:LegalMonetaryTotal/cbc:TaxInclusiveAmount` | BT-109 + BT-110 (BR-CO-15) |
-| BT-113 | Acompte versé | Non | E1EDK05 condition `ZACP` | `cac:LegalMonetaryTotal/cbc:PrepaidAmount` | Facture finale après acompte (386) |
+| BT-113 | Acompte versé | Non | E1EDK05 condition `ZACP` | `cac:LegalMonetaryTotal/cbc:PrepaidAmount` | Autres montants déjà payés ; les acomptes sont repris en ligne négative |
 | BT-115 | Net à payer | Oui | **Recalculé** | `cac:LegalMonetaryTotal/cbc:PayableAmount` | BT-112 − BT-113 + BT-114 (BR-CO-16) |
 | BT-116 | Base par taux | Oui | **Recalculé** | `cac:TaxTotal/cac:TaxSubtotal/cbc:TaxableAmount` | Une occurrence BG-23 par couple catégorie + taux (BR-CO-18) |
 | BT-117 | TVA par taux | Oui | **Recalculé** | `cac:TaxTotal/cac:TaxSubtotal/cbc:TaxAmount` | Arrondi au centime, demi-supérieur, sur la base (BR-CO-17) |
@@ -130,7 +130,7 @@ Décision D-03-1 : les totaux sont **recalculés** par le middleware à partir d
 | A2 | 10 % | S | — | 2 100 |
 | A3 | 5,5 % | S | — | 1 600 |
 | AE | 0 % | AE | VATEX-EU-AE | 380 (cas d'autoliquidation, détail au livrable 04) |
-| K0 | 0 % | K | VATEX-EU-IC | 220 (intracommunautaire hors e-reporting) |
+| K0 | 0 % | K | VATEX-EU-IC | 220 (intracommunautaire : e-reporting F6, hors F1) |
 | A0 | 0 % | G | VATEX-EU-G | Export : e-reporting uniquement, hors F1 |
 
 Un code MWSKZ absent de cette table bloque l'émission (anomalie A-04). Toute création de code TVA dans SAP passe désormais par une demande de modification de cette table (circuit de décision au livrable 08).
