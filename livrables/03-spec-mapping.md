@@ -133,7 +133,7 @@ Décision D-03-1 : les totaux sont **recalculés** par le middleware à partir d
 | K0 | 0 % | K | VATEX-EU-IC | 220 (intracommunautaire : e-reporting F6, hors F1) |
 | A0 | 0 % | G | VATEX-EU-G | Export : e-reporting uniquement, hors F1 |
 
-Un code MWSKZ absent de cette table bloque l'émission (anomalie A-04). Toute création de code TVA dans SAP passe désormais par une demande de modification de cette table (circuit de décision au livrable 08).
+Un code MWSKZ absent de cette table bloque l'émission (anomalie A-04). Toute création de code TVA dans SAP passe désormais par une demande de modification de cette table.
 
 ### 6.4 Unités SAP → UN/ECE Rec 20
 
