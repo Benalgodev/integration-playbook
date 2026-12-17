@@ -7,10 +7,7 @@
 | 03 | [Spec de mapping](livrables/03-spec-mapping.md) | Correspondance champ SAP → BT EN 16931 → XPath UBL |
 | 04 | [Stratégie TVA et cas particuliers](livrables/04-strategie-tva.md) | Avoirs, autoliquidation, factures mixtes, acomptes, remises de fin d'année |
 | 05 | Plan de recette | Cas de test, jeux de données, critères d'acceptation, campagnes |
-| 06 | Cycle de vie et statuts CDAR | Statuts obligatoires et facultatifs, retours vers SAP, traitements associés |
-| 07 | Runbook rejets | Codes de rejet, diagnostic, correction, relance, délais |
-| 08 | RACI et gouvernance | Rôles, instances, comitologie, circuit de décision |
-| 09 | Planning et risques | Planning détaillé, chemin critique, registre des risques |
-| 10 | Bilan et retex | Résultats contre objectifs, écarts, enseignements |
+| 06 | Statuts et runbook des rejets | Statuts CDAR, retours vers l'ERP, codes de rejet, diagnostic, correction, relance |
+| 07 | Bilan et retex | Résultats contre objectifs, écarts, enseignements |
 
 Les livrables sont rangés dans [livrables/](livrables/) sous la forme `NN-nom-du-livrable.md`.

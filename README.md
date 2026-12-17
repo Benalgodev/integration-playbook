@@ -21,10 +21,14 @@ Valmont a choisi de passer par une plateforme agréée unique, **PA Horizon**, p
 
 | Fichier | Rôle |
 | --- | --- |
-| [PLAN.md](PLAN.md) | La liste des 10 livrables du projet |
+| [PLAN.md](PLAN.md) | La liste des 7 livrables du projet |
 | [ROADMAP.md](ROADMAP.md) | L'avancement, une case par livrable |
 | [NOTES.md](NOTES.md) | Les chiffres clés et les décisions, en 30 lignes |
-| [livrables/](livrables/) | Les livrables, numérotés de 01 à 10 |
+| [livrables/](livrables/) | Les livrables, numérotés de 01 à 07 |
+
+## De la spec au code
+
+Le middleware décrit ici a son pendant exécutable : [erp-hub](https://github.com/Benalgodev/edi-bridge), un hub d'intégration testé contre un vrai Odoo.
 
 ## Comment le lire
 

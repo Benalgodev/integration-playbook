@@ -130,7 +130,7 @@ Les statuts transitent par le middleware, qui traduit les messages CDAR en statu
 
 - Sens émission (F4) : PA Horizon informe Valmont du dépôt, de la mise à disposition, de la prise en charge, du rejet ou du refus par le client.
 - Sens réception (F5) : Valmont informe PA Horizon de la prise en charge, du refus éventuel et du paiement.
-- Un statut de rejet crée une alerte dans la supervision et une ligne dans la file de traitement des rejets (livrable 07).
+- Un statut de rejet crée une alerte dans la supervision et une ligne dans la file de traitement des rejets (livrable 06).
 
 ### 4.4 F6 et F7 — E-reporting
 

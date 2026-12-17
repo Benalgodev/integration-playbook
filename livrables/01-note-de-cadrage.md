@@ -146,8 +146,6 @@ Environ **68 000 documents par an** : 35 500 factures émises, 28 000 reçues et
 - **Équipe** : responsable SI finance, consultant SAP SD/FI, développeur middleware, deux key users (facturation clients, comptabilité fournisseurs).
 - **Instances** : COPIL mensuel, comité projet hebdomadaire, point technique PA Horizon toutes les deux semaines.
 
-Le détail des rôles est dans le livrable 08.
-
 ## 10. Principaux risques
 
 | Risque | Impact | Parade |
@@ -156,9 +154,7 @@ Le détail des rôles est dans le livrable 08.
 | Retard de raccordement d'une enseigne | Facture non reçue, retard de paiement | Suivi enseigne par enseigne dès mars, copie EDIFACT transitoire |
 | Cas TVA mal couverts (remises, avoirs) | Rejets, factures non conformes | Livrable 04 dédié, cas testés en recette |
 | Charge de l'équipe IT pendant l'été | Glissement du pilote | Gel SAP, renfort intégrateur provisionné |
-| Pic de rejets à la bascule | Dégradation du DSO | Runbook rejets (livrable 07), hypercare renforcée |
-
-Le registre complet est dans le livrable 09.
+| Pic de rejets à la bascule | Dégradation du DSO | Runbook rejets (livrable 06), hypercare renforcée |
 
 ## 11. Décisions demandées au COPIL
 

@@ -25,7 +25,7 @@ flowchart LR
     A[SAP SD<br/>facture VF01] -->|IDoc INVOIC02<br/>+ ZE1EDK_EINV| B[Middleware Valmont]
     B --> C{Contrôles<br/>pré-émission}
     C -->|OK| D[Mapping<br/>EN 16931 → UBL 2.1]
-    C -->|KO| E[File d'anomalies<br/>runbook 07]
+    C -->|KO| E[File d'anomalies<br/>runbook 06]
     D --> F[Validation XSD<br/>+ Schematron EN 16931]
     F -->|OK| G[PA Horizon]
     F -->|KO| E
@@ -169,7 +169,7 @@ Les notes d'escompte (`AAB`) sont remplacées par la condition réelle pour les 
 | A-06 | Unité non convertible | BT-130 | < 0,1 % |
 | A-07 | Échec XSD ou Schematron EN 16931 | Ensemble des BR | Objectif 0 % en production |
 
-Les anomalies alimentent la file de traitement décrite au runbook rejets (livrable 07) ; le délai cible de correction est J+1 pour respecter l'objectif de rejets PA Horizon < 1,5 % à M+1.
+Les anomalies alimentent la file de traitement décrite au runbook rejets (livrable 06) ; le délai cible de correction est J+1 pour respecter l'objectif de rejets PA Horizon < 1,5 % à M+1.
 
 ## 9. Exemple de sortie (extrait)
 

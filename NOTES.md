@@ -25,6 +25,6 @@
 ## Mapping (03)
 
 - Source IDoc INVOIC02 + segment Z `ZE1EDK_EINV` (SIREN vendeur/acheteur, routage annuaire BT-49, cadre BT-23, BT-10) ; cible UBL 2.1 ; avoirs en CreditNote 381 (RFA : 262) montants positifs.
-- Totaux recalculés par le middleware, écart > 0,01 € vs E1EDS01 bloquant ; anomalies pré-émission A-01 (SIREN) à A-07 (Schematron) → runbook 07.
+- Totaux recalculés par le middleware, écart > 0,01 € vs E1EDS01 bloquant ; anomalies pré-émission A-01 (SIREN) à A-07 (Schematron) → runbook 06.
 - TVA : A1/A2/A3 → S 20/10/5,5 ; AE → AE ; K0 → K ; A0 → G (export, e-reporting). 210 SIREN clients manquants (Q-03-1).
 - TVA (04) : intracom 220 en F6 ; pas d'option débits ; acomptes repris en ligne négative (B4, pas BT-113) ; 64 avoirs RFA 262 (BG-14 + BT-12) ; escompte net de taxe ; tests CP-01 à CP-10 ; ouverts Q-04-1 (achats étrangers en F6), Q-04-2.
